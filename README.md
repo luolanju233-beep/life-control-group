@@ -2,8 +2,6 @@
 
 把模糊的人生结论变成低成本的小实验。一个本地优先、无需账号的自我观察工具。
 
-![CI](https://github.com/luolanju233-beep/life-control-group/actions/workflows/ci.yml/badge.svg)
-
 ## 为什么做这个？
 
 脑海里的结论，有时只是疲惫、旧经验和一次偶然共同签发的临时命令。人生对照组不替用户判断人生，而是邀请人们在下结论之前，留下一个反证的机会。
@@ -40,14 +38,13 @@ npm run preview
 
 ```bash
 npm run lint
+npm audit --audit-level=high
 npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
 
 Playwright 测试覆盖：空表单校验、开始实验、刷新持久化、保存观察、删除与取消删除、两种 Markdown 下载、导航与星图键盘操作、减少动态效果偏好，以及 375 / 768 / 1024 / 1440 px 横向溢出检查。未启动服务器时，测试会自动启动 Vite，结束后自动关闭。
-
-GitHub Actions 在 `main` 分支推送和拉取请求时执行相同检查，并在失败时保留浏览器诊断文件。
 
 ## 数据与边界
 
@@ -69,7 +66,6 @@ src/
   App.tsx                       # 页面与核心流程
   App.css                       # 组件与响应式样式
 tests/lab.spec.ts               # Playwright 端到端测试
-.github/workflows/ci.yml        # 持续集成
 ```
 
 技术栈：React、TypeScript、Vite、Tailwind CSS 基础层、D3 Force、Lucide 图标、Playwright。

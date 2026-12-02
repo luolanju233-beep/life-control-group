@@ -1,0 +1,1141 @@
+.app-shell {
+  min-height: 100dvh;
+  background: var(--page);
+}
+
+.visual-panel {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px;
+  color: var(--night-text);
+  background: var(--night);
+}
+
+.visual-panel::before,
+.visual-panel::after {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  content: "";
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.visual-panel::before {
+  top: 88px;
+  right: 24px;
+  border-top: 1px solid var(--line-dark);
+  border-right: 1px solid var(--line-dark);
+}
+
+.visual-panel::after {
+  bottom: 88px;
+  left: 24px;
+  border-bottom: 1px solid var(--line-dark);
+  border-left: 1px solid var(--line-dark);
+}
+
+.visual-header,
+.visual-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 160ms ease-out;
+}
+
+.brand:hover {
+  opacity: 0.72;
+}
+
+.brand span {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brand small,
+.visual-overline,
+.section-label,
+.experiment-code,
+.experiment-card-topline,
+.journal-kicker,
+.local-status,
+.visual-footer span {
+  font-family: "SFMono-Regular", "Cascadia Code", "Microsoft YaHei", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.brand small {
+  color: color-mix(in oklab, var(--paper-050) 70%, transparent);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.local-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--night-text);
+}
+
+.local-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sage-500);
+}
+
+.visual-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+  padding-top: 64px;
+}
+
+.visual-overline,
+.section-label {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+}
+
+.visual-overline {
+  color: color-mix(in oklab, var(--paper-050) 72%, transparent);
+}
+
+.visual-copy h1 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(52px, 14vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.visual-copy > p:last-child {
+  max-width: 36em;
+  margin: 24px 0 0;
+  color: color-mix(in oklab, var(--paper-050) 82%, transparent);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.constellation {
+  position: relative;
+  z-index: 1;
+  min-height: 390px;
+  flex: 1;
+  margin: 16px -12px 0;
+  overflow: hidden;
+}
+
+.constellation-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  overflow: visible;
+}
+
+.constellation-link {
+  stroke: color-mix(in oklab, var(--paper-050) 18%, transparent);
+  stroke-width: 1;
+  transition: opacity 180ms ease-out;
+}
+
+.constellation-link.is-active {
+  stroke: color-mix(in oklab, var(--paper-050) 62%, transparent);
+}
+
+.constellation-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.node-ring {
+  fill: var(--night);
+  fill-opacity: 0;
+  stroke-width: 1;
+  stroke-opacity: 0;
+  transform: scale(0.7);
+  transition: transform 200ms ease-out, stroke-opacity 200ms ease-out, fill-opacity 200ms ease-out;
+}
+
+.node-cross {
+  fill: none;
+  stroke-width: 1.5;
+  transition: transform 200ms ease-out;
+}
+
+.node-index,
+.node-label {
+  pointer-events: none;
+  fill: color-mix(in oklab, var(--paper-050) 65%, transparent);
+  font-family: "SFMono-Regular", "Cascadia Code", "Microsoft YaHei", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  transition: fill 160ms ease-out;
+}
+
+.node-label {
+  fill: var(--night-text);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.constellation-node:hover .node-ring,
+.constellation-node.is-active .node-ring,
+.constellation-node:focus-visible .node-ring {
+  fill-opacity: 0.08;
+  stroke-opacity: 0.9;
+  transform: scale(1);
+}
+
+.constellation-node:hover .node-cross,
+.constellation-node.is-active .node-cross {
+  transform: scale(1.35) rotate(45deg);
+}
+
+.constellation-node:focus-visible .node-ring {
+  stroke: var(--focus);
+  stroke-width: 3;
+  stroke-opacity: 1;
+}
+
+.constellation-node:hover .node-index,
+.constellation-node.is-active .node-index {
+  fill: var(--night-text);
+}
+
+.node-record-dot {
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.cursor-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--paper-050);
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+  will-change: transform;
+}
+
+.constellation-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  margin: 0;
+  color: color-mix(in oklab, var(--paper-050) 65%, transparent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.visual-footer {
+  min-height: 64px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.visual-footer span {
+  color: color-mix(in oklab, var(--paper-050) 70%, transparent);
+}
+
+.visual-footer strong {
+  margin-right: auto;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.visual-footer a {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  transition: transform 160ms ease-out;
+}
+
+.visual-footer a:hover {
+  transform: translateY(3px);
+}
+
+.content-panel {
+  min-width: 0;
+  background: var(--page);
+}
+
+.content-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.content-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  transition: opacity 160ms ease-out;
+}
+
+.content-nav a:hover {
+  opacity: 0.58;
+}
+
+.content-nav a span {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 10px;
+}
+
+.content-section {
+  padding: 64px 24px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.content-section h2 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(36px, 8vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+}
+
+.section-label {
+  color: var(--text-muted);
+}
+
+.lede {
+  max-width: 34em;
+  margin: 28px 0 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.instruction-list {
+  display: grid;
+  gap: 0;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.instruction-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.instruction-list li span {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  font-family: "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 11px;
+}
+
+.shuffle-button,
+.text-button,
+.icon-text-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--text) 35%, transparent);
+  text-underline-offset: 5px;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+
+.shuffle-button {
+  margin-top: 24px;
+}
+
+.shuffle-button:hover,
+.text-button:hover,
+.icon-text-button:hover {
+  opacity: 0.62;
+}
+
+.with-icon:hover svg,
+.text-button.with-icon:hover svg {
+  transform: translateX(3px);
+}
+
+.text-button svg,
+.with-icon svg {
+  transition: transform 160ms ease-out;
+}
+
+.selected-experiment {
+  background: var(--page-raised);
+}
+
+.experiment-heading {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.experiment-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.experiment-code span:first-child {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.experiment-heading blockquote {
+  margin: 24px 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.experiment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.protocol-list > section {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.protocol-list h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.protocol-list p {
+  max-width: 70ch;
+  margin: 0;
+  line-height: 1.75;
+}
+
+.protocol-list .action-protocol {
+  margin: 0 -16px;
+  padding: 24px 16px;
+  border-bottom: 0;
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.stop-protocol h3 {
+  color: var(--danger);
+}
+
+.start-form {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--text);
+}
+
+.form-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.form-heading h3 {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.form-heading p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.field-label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+textarea:focus-visible {
+  outline-offset: 5px;
+}
+
+.character-count {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-family: "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 11px;
+  text-align: right;
+}
+
+.confidence-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.confidence-label output {
+  color: var(--text);
+  font-family: "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.confidence-range {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--orange-500);
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.form-error {
+  margin: 16px 0 0;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 2px solid var(--ink-950);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: transform 160ms ease-out, opacity 160ms ease-out;
+}
+
+.primary-button {
+  margin-top: 28px;
+  color: var(--ink-950);
+  background: var(--orange-500);
+}
+
+.primary-button svg:last-child {
+  margin-left: auto;
+}
+
+.primary-button:hover,
+.secondary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.primary-button:active,
+.secondary-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.secondary-button {
+  color: var(--text);
+  background: transparent;
+  border-width: 1px;
+}
+
+.secondary-button:disabled {
+  opacity: 0.42;
+}
+
+.primary-button.compact {
+  margin-top: 0;
+}
+
+.privacy-note {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-heading-row > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.experiment-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.experiment-card {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+
+.experiment-card.is-active {
+  margin: 0 -16px;
+  padding: 32px 16px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+.experiment-card-topline {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.experiment-card-topline span:first-child {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.experiment-card h3,
+.journal-item h3 {
+  margin: 16px 0 8px;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.experiment-card > p {
+  margin: 0 0 16px;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.journal-title-row {
+  align-items: center;
+}
+
+.empty-journal {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.empty-journal > span {
+  grid-row: span 2;
+  color: var(--text-muted);
+  font-family: "SFMono-Regular", "Cascadia Code", monospace;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.empty-journal p {
+  margin: 0;
+}
+
+.empty-journal a {
+  justify-self: start;
+}
+
+.journal-list {
+  display: grid;
+  gap: 48px;
+}
+
+.journal-item {
+  padding-top: 24px;
+  border-top: 2px solid var(--record-accent);
+}
+
+.journal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.journal-kicker {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.journal-item h3 {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  font-size: 23px;
+}
+
+.status-label {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.status-label.is-complete {
+  color: var(--green-700);
+  border-color: var(--green-700);
+}
+
+.journal-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.journal-context p {
+  margin: 0;
+}
+
+.journal-context span {
+  margin-right: 8px;
+  color: var(--text-muted);
+}
+
+.journal-prediction {
+  flex-basis: 100%;
+}
+
+.observation-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.observation-form legend {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.outcome-options {
+  display: grid;
+  gap: 8px;
+}
+
+.outcome-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.outcome-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--orange-500);
+}
+
+.outcome-option.is-selected {
+  font-weight: 700;
+}
+
+.observation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.observation-result {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.observation-result p {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+
+.observation-result .result-label {
+  margin-bottom: 8px;
+  color: var(--green-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.journal-footer {
+  margin-top: 16px;
+}
+
+.icon-text-button {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.delete-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+
+.text-button.danger {
+  color: var(--danger);
+}
+
+.essay-section {
+  background: var(--page-raised);
+}
+
+.essay-section h2 {
+  max-width: 12em;
+}
+
+.essay-body {
+  max-width: 70ch;
+  margin: 36px 0;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 18px;
+  line-height: 1.95;
+}
+
+.essay-body p {
+  margin: 0 0 1.4em;
+}
+
+.essay-body p:first-child::first-letter {
+  float: left;
+  margin: 0.1em 0.12em 0 0;
+  color: var(--text);
+  font-size: 3.4em;
+  line-height: 0.85;
+  text-decoration: underline;
+  text-decoration-color: var(--orange-500);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.06em;
+}
+
+.site-footer {
+  display: grid;
+  gap: 12px;
+  padding: 36px 24px 48px;
+  color: var(--night-text);
+  background: var(--night);
+}
+
+.site-footer p {
+  max-width: 62ch;
+  margin: 0;
+  color: color-mix(in oklab, var(--paper-050) 75%, transparent);
+  font-size: 12px;
+}
+
+.site-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 14px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  color: var(--night-text);
+  background: var(--night);
+  box-shadow: 0 8px 32px color-mix(in oklab, var(--ink-950) 20%, transparent);
+  font-size: 14px;
+  animation: toast-enter 220ms ease-out both;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 640px) {
+  .visual-panel {
+    padding: 32px 40px;
+  }
+
+  .content-nav,
+  .content-section,
+  .site-footer {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+
+  .primary-button {
+    min-width: 260px;
+  }
+
+  .outcome-options {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .outcome-option {
+    align-items: flex-start;
+    border: 1px solid var(--line);
+    padding: 12px;
+  }
+
+  .outcome-option.is-selected {
+    border-color: var(--text);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .visual-panel {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    min-height: 680px;
+    padding: 28px 36px;
+  }
+
+  .visual-copy {
+    padding-top: 28px;
+  }
+
+  .visual-copy h1 {
+    font-size: clamp(52px, 5.6vw, 84px);
+  }
+
+  .visual-copy > p:last-child {
+    max-width: 33em;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .constellation {
+    min-height: 290px;
+    margin-top: 0;
+  }
+
+  .constellation-svg {
+    min-height: 290px;
+  }
+
+  .content-nav {
+    position: relative;
+    z-index: 10;
+    min-height: 76px;
+    padding-right: 48px;
+    padding-left: 48px;
+    background: var(--page);
+  }
+
+  .content-section {
+    padding: 72px 48px;
+  }
+
+  .intro-section {
+    padding-top: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .visual-panel {
+    padding: 36px 48px;
+  }
+
+  .visual-copy {
+    padding-top: 36px;
+  }
+
+  .content-nav,
+  .content-section,
+  .site-footer {
+    padding-right: 64px;
+    padding-left: 64px;
+  }
+}
+
+@media (max-width: 639px) {
+  .section-heading-row,
+  .journal-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading-row > p {
+    text-align: left;
+  }
+
+  .journal-title-row .secondary-button {
+    width: 100%;
+  }
+
+  .content-nav {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .content-nav a {
+    font-size: 12px;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .experiment-card-topline {
+    grid-template-columns: 1fr auto;
+  }
+
+  .experiment-card-topline span:nth-child(2) {
+    text-align: right;
+  }
+
+  .experiment-card-topline span:last-child {
+    display: none;
+  }
+
+  .constellation-node .node-label {
+    opacity: 0;
+  }
+
+  .constellation-node.is-active .node-label,
+  .constellation-node:focus-visible .node-label {
+    opacity: 1;
+  }
+
+  .constellation-hint {
+    font-size: 10px;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-scrim {
+    display: none;
+  }
+}
